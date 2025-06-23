@@ -1,0 +1,25 @@
+<?php
+
+use App\Livewire\Actors;
+use App\Models\Actor;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
+
+uses(RefreshDatabase::class);
+
+it('renders successfully', function () {
+	Livewire::test(Actors::class)
+		->assertStatus(200);
+});
+
+it('displays actor names', function () {
+	$fakeName = 'Robert De Niro';
+
+	Livewire::test(Actors::class)
+		->assertDontSee($fakeName);
+
+	Actor::factory()->create(['name' => $fakeName]);
+
+	Livewire::test(Actors::class)
+		->assertSee($fakeName);
+});
