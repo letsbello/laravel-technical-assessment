@@ -6,6 +6,7 @@
 			<th class="px-4 py-2">Birthdate</th>
 			<th class="px-4 py-2">Nationality</th>
 			<th class="px-4 py-2">Biography</th>
+			<th class="px-4 py-2">Movies</th>
 		</tr>
 		</thead>
 		<tbody class="divide-y divide-zinc-800">
@@ -15,6 +16,9 @@
 				<td class="px-4 py-2">{{ $actor->birthdate?->format('F j, Y') }}</td>
 				<td class="px-4 py-2">{{ $actor->nationality ?? '—' }}</td>
 				<td class="px-4 py-2">{{ Str::words($actor->biography, 10, '...') }}</td>
+				<td class="px-4 py-2">
+					{{ $actor->movies->pluck('title')->join(', ') }}
+				</td>
 			</tr>
 		@endforeach
 		</tbody>

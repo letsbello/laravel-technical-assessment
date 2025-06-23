@@ -2,6 +2,7 @@
 
 use App\Livewire\Actors;
 use App\Models\Actor;
+use App\Models\Movie;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 
@@ -22,4 +23,18 @@ it('displays actor names', function () {
 
 	Livewire::test(Actors::class)
 		->assertSee($fakeName);
+});
+
+it('shows movie titles for each actor', function () {
+
+	Livewire::test(Actors::class)
+		->assertDontSee('Blade Runner');
+
+	$movie = Movie::factory()->create(['title' => 'Blade Runner']);
+	$actor = Actor::factory()->create(['name' => 'Harrison Ford']);
+	$actor->movies()->attach($movie);
+
+	Livewire::test(Actors::class)
+		->assertSee('Harrison Ford')
+		->assertSee('Blade Runner');
 });

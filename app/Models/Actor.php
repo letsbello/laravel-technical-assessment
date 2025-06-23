@@ -23,4 +23,9 @@ class Actor extends Model
 			'birthdate' => 'date',
 		];
 	}
+
+	public function movies()
+	{
+		return $this->belongsToMany(Movie::class);
+	}
 }
