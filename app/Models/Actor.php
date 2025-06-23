@@ -10,6 +10,7 @@ class Actor extends Model
 	/** @use HasFactory<\Database\Factories\ActorFactory> */
 	use HasFactory;
 
+	protected $with = ['movies:id,title'];
 	protected $fillable = [
 		'name',
 		'birthdate',

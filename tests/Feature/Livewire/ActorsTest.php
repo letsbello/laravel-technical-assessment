@@ -38,3 +38,30 @@ it('shows movie titles for each actor', function () {
 		->assertSee('Harrison Ford')
 		->assertSee('Blade Runner');
 });
+
+it('filters actors by name', function () {
+
+	Actor::factory()->create(['name' => 'Mark Hamill']);
+	Actor::factory()->create(['name' => 'Harrison Ford']);
+
+	Livewire::test(\App\Livewire\Actors::class)
+		->set('search', 'Mark Hamill')
+		->assertSee('Mark Hamill')
+		->assertDontSee('Harrison Ford');
+});
+
+it('filters actors by movie title', function () {
+
+	$hamill = Actor::factory()->create(['name' => 'Mark Hamill']);
+	$ford = Actor::factory()->create(['name' => 'Harrison Ford']);
+	Actor::factory()->create(['name' => 'Keanu Reeves']);
+
+	$movie = Movie::factory()->create(['title' => 'Star Wars']);
+	$movie->actors()->attach([$hamill->id, $ford->id]);
+
+	Livewire::test(Actors::class)
+		->set('search', 'Star Wars')
+		->assertSee('Mark Hamill')
+		->assertSee('Harrison Ford')
+		->assertDontSee('Keanu Reeves');
+});
