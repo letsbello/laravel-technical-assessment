@@ -22,6 +22,4 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('star-wars-people', 'star-wars-people')->name('star-wars-people');
 });
 
-
-
 require __DIR__.'/auth.php';
