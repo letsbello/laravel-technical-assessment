@@ -14,12 +14,12 @@ class ActorSeeder extends Seeder
     public function run(): void
     {
         $actors = Actor::factory(5)->create();
+        $movies = Movie::factory(10)->create(); // Create 10 movies to be shared
 
         foreach ($actors as $actor) {
             $movieCount = rand(3, 5);
-            $movies = Movie::factory($movieCount)->create();
-
-            $actor->movies()->attach($movies);
+            $randomMovies = $movies->random($movieCount);
+            $actor->movies()->attach($randomMovies);
         }
     }
 }
