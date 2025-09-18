@@ -17,6 +17,9 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
+
+    Volt::route('actors-and-movies', 'actors-and-movies')->name('actors-and-movies');
+    Volt::route('star-wars-people', 'star-wars-people')->name('star-wars-people');
 });
 
 require __DIR__.'/auth.php';
