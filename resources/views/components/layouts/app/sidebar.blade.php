@@ -17,6 +17,7 @@
                 </flux:navlist.group>
                 <flux:navlist.group :heading="__('Content')" class="grid">
                     <flux:navlist.item icon="users" :href="route('actors-and-movies')" :current="request()->routeIs('actors-and-movies')" wire:navigate>{{ __('Actors & Movies') }}</flux:navlist.item>
+                    <flux:navlist.item icon="users" :href="route('star-wars-people')" :current="request()->routeIs('star-wars-people')" wire:navigate>{{ __('Star Wars People') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 
